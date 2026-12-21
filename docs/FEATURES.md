@@ -116,7 +116,7 @@ Touch (including capacitive gestures on Waveshare 7" & 4.3B):
 Over a clock face the buttons are hidden. Touch the face to show them (along with a compact swipe reminder
 strip) for six seconds; touch away from the buttons to hide them again. On Waveshare 7" and 4.3B,
 subtle edge-grip markers sit at the left and right bezels, every gesture shows a brief feedback pill (with
-a 5-second swipe summary on boot), and **Setup → Swipe guide ?** opens a 1:1 visual map of all zones.
+a 5-second swipe summary on boot), and the **?** footer button (or **Setup → Help**) opens a 1:1 visual map of all zones.
 
 ## 5. Quotes and the library
 
@@ -431,8 +431,18 @@ face (plus a horizontal-swipe hint in the header). Touch the top to go back.
 
 **Screen orientation (`Setup` header `Rotate: 0` / `90` / `180` / `270`):** rotates display output, capacitive/resistive touch coordinates, PSRAM canvas, and screen layouts in 90° steps across Waveshare 7"/4.3B (`800×480` landscape & `480×800` portrait), M5Paper (`960×540` & `540×960`), and CYD 2.8" (`240×320` & `320×240`).
 
-**Swipe guide (`Setup → Swipe guide ?`):** a 1:1 diagram of the screen highlighting the outer 180 px
-left/right brightness edges, the centre swipe/hold actions, and the footer zone. Tap anywhere to return.
+**Help (footer `?` or `Setup → Help`):** page 1 is a 1:1 diagram of the screen highlighting the outer 180 px
+left/right brightness edges, the centre swipe/hold actions, and the footer buttons; tap for the next text page.
+
+**Pictures (`Setup → Effects → Pictures`, Waveshare 7"/4.3B only):** Off, When no quote, or Mix (1 page in 2/4/8).
+Six bundled JPEG pictures (`assets/pictures/*_L.jpg` / `*_P.jpg`, packed into `src/generated/pictures.pack`) with the
+time drawn in a corner pill. Tap a picture to show the footer buttons. **Picture show (`pictureMode` 3):** only pictures, one every `pictureMinutes`, in order or random, from the ticked pictures (all when none are ticked). The time and/or date are drawn in a fixed-size box at `picturePos` (default top-right). Serial: `pictures off|gaps|mix [n]|only [min]|list|show <name>|select <a|b>|src bundled|sd|both|minutes n|order seq|random|time on|off|date on|off|pos 0-5|rescan`.
+
+**Pictures from the microSD card (Waveshare 7"/4.3B):** JPEG files in `/pictures` on a FAT32 card (SPI on GPIO 11/12/13,
+chip-select on expander EXIO4, held low while the card is in use) are listed (up to 48, 6 MB each, names under 48
+characters, `._` files skipped) and read into PSRAM one at a time. They are scaled to cover the screen and centred, so
+any resolution works; progressive JPEGs and EXIF rotation are not supported. The card is looked for again every 30 s
+until found and rescanned every 5 min (or with `pictures rescan`). Setting `pictureSrc`: `0` bundled, `1` card, `2` both.
 
 **Alarm and sleep:** alarm on/off with hour and minute steppers; sleep mode cycling (`Off`, `Sched`, `Sun`)
 with from and until steppers plus today’s sun readout, the wake-greeting switch, and **Blackout now**.
@@ -480,7 +490,7 @@ Because the Literature pack lives inside firmware flash and **Waveshare 7" & 4.3
 **single-file OTA binary with no SD card required**. The **Update** tab supports:
 
 - **Upload .bin** — choose the `firmware.bin` built for this board (`waveshare-lcd7`, `waveshare-lcd43`, `m5paper`, or `cyd-28`).
-- **Check for update** — compares `FW_VERSION` (`1.2.39`, also shown in the Web UI top bar, on-device **Setup** header, and Serial `help`) against `firmware/<board>/latest.txt` without installing (`POST /api/update-check`, Web UI **Check for update**, or serial `checkupdate` / `update check`).
+- **Check for update** — compares `FW_VERSION` (`1.2.41`, also shown in the Web UI top bar, on-device **Setup** header, and Serial `help`) against `firmware/<board>/latest.txt` without installing (`POST /api/update-check`, Web UI **Check for update**, or serial `checkupdate` / `update check`).
 - **Install from address / on-device Setup → Check update** — fetches `latest.txt` and installs `latest/firmware.bin` if newer, showing a live animated **`0%–100%` progress bar** on the clock screen (also shown during `.bin` uploads and serial `update`).
 - **Daily check (03:00)** — **Off** by default (opt-in on the **Update** tab, `/api/settings` `autoUpdate`,
   or serial `autoupdate on`). Checks `firmware/<board>/latest.txt` from
@@ -543,7 +553,7 @@ the clock on a network you trust.
 `faceWeather`, `faceInvert`, `facePaper`, `blink`, `minutes`, `rectHands`, `faceBg`, `faceBg2`, `faceDot`,
 `faceSec`, `vinNum`, `vinDot`, `vinMin`, `greetOn`, `greetOnWake`, `greetText`, `greetFont`, `greetAnim`,
 `greetSize`, `greetColorMode`, `greetCol1`, `greetCol2`, `sleep` (`0`–`2`), `sleepMode` (`0`–`2`), `sleepFrom`, `sleepTo` (`HH:MM`), `alarm` (`0`/`1`), `alarmAt` (`HH:MM`), `ambient`,
-`ambientWhere`, `ambientAmount`, `ambientZen`, `ambientFaces`, `weather`, `units`, `place`, `lat`, `lon`, `apPass` (blank or `8`–`63` chars), `autoUpdate` (`0`/`1`), `epoch` (UTC Unix
+`ambientWhere`, `ambientAmount`, `ambientZen`, `ambientFaces`, `pictureMode` (`0` off, `1` when no quote, `2` mix), `pictureEvery` (`2`–`10`), `pictureSrc` (`0` bundled, `1` microSD, `2` both), `pictureMinutes` (`1`,`3`,`5`,`10`,`15`,`30`,`60`), `pictureOrder` (`0` in order, `1` random), `pictureTime`, `pictureDate`, `picturePos` (`0`–`5`: top left/middle/right, bottom left/middle/right), `pictureSel` (names separated by `|`, blank = all), `pictureShow` (name; shows that picture now); `pictureMode` also accepts `3` (picture show), `weather`, `units`, `place`, `lat`, `lon`, `apPass` (blank or `8`–`63` chars), `autoUpdate` (`0`/`1`), `epoch` (UTC Unix
 seconds, parsed via `strtoll` to set system clock, hardware RTC, and NVS directly), or
 `date` with `tod` (and optionally `sec`, `0`–`59`). Colours are `#rrggbb`. The reply is the new status.
 

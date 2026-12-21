@@ -44,7 +44,7 @@ For a full technical reference (every screen on the panel, serial commands, API)
 | **Weather** | Line under the date (Open‑Meteo, no API key, cached place lookup) plus Latitude / Longitude fields (auto-filled or manual offline for Sunrise / Sunset) |
 | **Quotes** | Information only — the Literature collection lives directly in internal flash so updates ship as one OTA binary with no SD card required |
 | **System** | Board name, IP, Wi‑Fi RSSI, firmware version, hardware **Clock RTC** status (`verified via NTP` / `RTC-first`), **Power mode**, **Rotation**, today’s sun times, **Battery** telemetry (`%`, `mV`, charging, sensor), **Setup wizard**, restart, **Factory reset** |
-| **Update** | **Check for update** against GitHub (`v1.2.39`), install from an HTTP/HTTPS URL (`firmware/<board>/latest.txt` → `latest/firmware.bin`) or local `.bin` with an animated `0%–100%` on-screen progress bar, plus optional **Daily check (03:00)** (Off by default) |
+| **Update** | **Check for update** against GitHub (`v1.2.41`), install from an HTTP/HTTPS URL (`firmware/<board>/latest.txt` → `latest/firmware.bin`) or local `.bin` with an animated `0%–100%` on-screen progress bar, plus optional **Daily check (03:00)** (Off by default) |
 | **Advanced** | **Power &amp; battery saver** (`Always on`, `Sleep Wi-Fi when idle`, `Auto on battery`, `Battery saver always`), **Standalone / offline mode**, export/import settings, I2C bus discovery (including RTC `0x51`/`0x68`, touch `0x5D`, CH422G `0x24`, INA219 `0x40`) |
 
 **Grouped Multi-Color Icon Navigation:** The Web UI organizes all 12 tabs into 4 color-coded icon categories (**Now**, **Display**, **Time &amp; Sky**, **Wi‑Fi &amp; Sys**) with a one-click **Icons-only / Icons + Text** toggle, matching the **4-tab icon card Setup** (**Display**, **Time**, **Effects**, **Wi‑Fi**) and icon footer buttons on the 7″ &amp; 4.3B touchscreens.
@@ -243,14 +243,23 @@ The **same phone page** works, and both smaller boards support **Auto-Night Pape
 
 ## 8. Quick tips & touch gestures
 
+### Pictures (Waveshare 7″ & 4.3B)
+
+The clock can show a full-screen picture instead of a quote, with the time in a small box in the top-right corner. Turn it on under **Setup → Effects → Pictures** (Off, When no quote, or Mix 1 in 2 / 4 / 8) or in the phone page **Quotes** tab. *When no quote* shows a picture on minutes that have no quote of their own; *Mix* also shows one now and then. Tap a picture to show the footer buttons, or tap its time and date box to move it to the next corner. The box shows hours and minutes, never seconds.
+
+**Your own photos on a microSD card:** format a card as FAT32, make a folder named `pictures`, copy JPEG files into it (any size up to 6 MB, up to 48 files, normal "baseline" JPEGs; progressive JPEGs and photos that rely on rotation info are not drawn correctly, so rotate them first), and put the card in the slot on the back of the clock. Photos are scaled to fill the screen and the middle is kept. **Picture show:** choose *Picture show (only pictures)* and the clock shows no quotes at all, only pictures, a new one every 1, 3, 5, 10, 15, 30 or 60 minutes (*In order* or *At random*). In the phone **Quotes** tab, tick the pictures you want (tick none to use them all), press **Show now** next to a picture to see it straight away, and choose whether the time and the date show on the picture and where they sit (top or bottom; left, middle or right; the default is top right). On the clock, **Setup → Effects → Pictures** steps through Off, When no quote, Mix 1 in 2/4/8, and Picture show.
+
+The clock finds the card within about 30 seconds and looks for new files every 5 minutes. In the phone **Quotes** tab, **Pictures from** chooses bundled pictures, the card, or both.
+
 ### Touch gestures (Waveshare 7″ & 4.3B)
 
-- **On-screen guides & hints:** Open **Setup → Swipe guide ?** on the clock (or view the **Touch & swipe gestures** card on the phone **Page** tab) for a visual zone map. Subtle grip marks hug the left/right edges on the quote page, panels show relevant swipe tips, tapping a clock face shows a gesture strip above the buttons, and each gesture flashes a short toast (plus a 5-second startup summary).
+- **On-screen guides & hints:** Tap the **?** footer button or open **Setup → Help** on the clock (its first page is the zone map), or open the **Help** tab on the phone for a visual zone map. Subtle grip marks hug the left/right edges on the quote page, panels show relevant swipe tips, tapping a clock face shows a gesture strip above the buttons, and each gesture flashes a short toast (plus a 5-second startup summary).
 - **Tap** the quote on the clock for another line for the same minute (or tap a clock face to show/hide buttons, or tap in Zen mode to leave).
 - **Swipe left or right** anywhere on the quote page, clock face, or Zen page to step to the next or previous clock face.
 - **Swipe up or down in the centre** to cycle through the 12 paper palettes (works on the quote page, clock faces, and Zen mode).
 - **Swipe up or down near the left or right edge** (outer 180 px) to increase or decrease the **backlight and ink brightness** (`±35`).
 - **Long‑press (~0.7 s+)** above the bottom buttons to enter **Zen mode** directly.
+- **Help:** the **`?`** button at the right end of the footer opens a 2‑page quick help (swipe zones, then what each footer button does). Tap the top‑left chip to return to the clock. **Setup → Help** (next to **Report bug**) opens the full 5‑page help: swipes and taps, footer buttons, the Setup tabs, the phone / web UI (open the clock's address on the same Wi‑Fi, or scan **Setup → Wi‑Fi → Phone QR**), and Wi‑Fi versus the **LiteratureClock** Clock AP (join it, then open `http://192.168.4.1/`) and Standalone mode. Use **Prev / Next** to move between pages.
 
 ### Hardware, battery & recovery
 
